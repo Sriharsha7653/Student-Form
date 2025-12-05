@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Form</title>
+    <h1 id="header"> Student Form</h1>
+  </head>
+  <style>
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* only center horizontally */
+      
+    }
+
+    table{
+        margin-bottom:20px;
+    }
+
+    #header{
+        text-align: center;
+    }
+</style>
+    
+<body>
+    <table border="5">
+   <tr>
+    <td> Name</td>
+    <td><input type="text" id="name" placeholder="Enter the Name"></td>
+   </tr>
+   <tr>
+    <td>Age</td>
+    <td><input type="number" id ="age" placeholder="Enter Your Age"></td>
+   </tr>
+   <tr>
+    <td>Gender</td>
+    <td><input type="radio" name="Gender" value="Male" id="male">Male
+    <input type="radio" name="Gender" value="Female" id="female">Female </td>
+   </tr>
+   <tr>
+    <td>Course</td>
+    <td>
+        <select id="course">
+            <option>Tamil</option>
+            <option >English</option>
+            <option>Maths</option>
+            <option>Science</option>
+            <option>Social Science</option>
+        </select>
+    </td>
+   </tr>
+   <tr>
+    <td>Email-ID</td>
+    <td><input id="email" type="text" placeholder="Enter Your Email Address"></td>
+   </tr>
+  <tr>
+      <td colspan="2" style="text-align:center">
+        <button id="saveBtn" type="button" onclick="appe()">Save</button>
+      </td>
+    </tr>
+</table>
+<br>
+<table border="2">
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Course</th>
+    <th>Email-id</th>
+    <th>Action</th>
+    <tbody id="Student-body"></tbody>
+</table>
+</body>
+<script>
+    function appe(){
+         var name=document.getElementById("name").value;
+    var age=document.getElementById("age").value;
+    var course=document.getElementById("course").value;
+    var email=document.getElementById("email").value;
+    var gender=document.querySelector('input[name="Gender"]:checked').value;
+    var tbody=document.getElementById("Student-body");
+        var tr=document.createElement('tr');
+        tr.innerHTML= ` 
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${gender}</td>
+        <td>${course}</td>
+        <td>${email}</td>
+        <td><button onclick="deleted(event)">Delete</button></td>
+    `
+        tbody.appendChild(tr);
+    }
+    function deleted(event){
+        event.target.parentElement.parentElement.remove();
+    }
+</script>
+</html>
